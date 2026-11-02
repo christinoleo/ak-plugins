@@ -1,6 +1,6 @@
 # Third-party skill attribution
 
-Most skills in this directory, and the one agent in `plugin/agents/`, are vendored from
+The skills in this directory, and the one agent in `plugin/agents/`, are vendored from
 **pstack**, a Cursor plugin by Lauren Tan, published at
 <https://github.com/cursor/plugins/tree/main/pstack> and licensed under the MIT License. The
 full license text is kept alongside this file as `LICENSE.pstack`.
@@ -10,7 +10,8 @@ full license text is kept alongside this file as `LICENSE.pstack`.
 Twenty-three `principle-*` skills, plus `architect`, `arena`, `automate-me`, `benchmark-checklist`,
 `blast-radius`, `bro`, `correct`, `create-verification-skill`, `explain-work`, `figure-it-out`, `how`, `interrogate`,
 `maintain-verification-skill`, `no-comments`, `recall`, `reflect`, `show-me-your-work`, `swarm`,
-`technical-writing`, `typescript-best-practices`, `unslop`, and `why`. The `comment-sicko` agent
+`technical-writing`, `typescript-best-practices`, `unslop`, `why`, `in-your-own-words`, `sharpen`,
+`ketchup`, and `ketchup-video`. The `comment-sicko` agent
 came across too, since `no-comments` spawns it.
 
 ## What was left behind
@@ -35,7 +36,12 @@ came across too, since `no-comments` spawns it.
   no counterpart for.
 - `principle-never-block-on-the-human`. It instructs the agent to act first and explain
   afterwards, which conflicts with ordinary change-control expectations.
-- `tdd`. The `mattpocock-skills` plugin ships a fuller one under the same name.
+- `tdd`. The vendored Matt Pocock set has a fuller one under the same name.
+- `statechart`. About 2.8 MB across 407 files with 26 scripts, and it installs Java and TLC through
+  mise on first run. Every script would need the review this directory requires, for a skill that
+  only serves TLA+ models.
+- `create-formal-verification-skill` and `maintain-formal-verification-skill`. Left out when
+  `ketchup` and `sharpen` came across, by the owner's choice.
 - The `benny` automations. A Slack-to-pull-request pipeline that needs its own security review
   before anyone points it at a real workspace.
 - `poteto-mode/scripts/`. Installs npm dependencies at run time and drives force-push and
@@ -51,8 +57,12 @@ equivalents. Where a skill got reviewer or candidate diversity by mixing model v
 diversity now comes from an assigned lens or a distinct starting constraint, because one vendor
 is all this plugin has. Beyond that:
 
-- `how` and `interrogate` moved from Cursor's subagent API to Claude Code's. Reviewer and critic
-  independence now comes from assigned lenses.
+- `how` moved from Cursor's subagent API to Claude Code's. Its Explore spawns name model tiers in
+  one line at the top of the skill.
+- `interrogate` follows upstream's rewrite: adversaries run through `arena`'s Phase A steps 3 and 4
+  and Phase B, and only findings proven by a run survive. Its four reference files went with the
+  old reviewer flow. Adversaries spawn as `general-purpose`, and the `pstack-models.mdc` role line
+  is gone.
 - `architect` had its Phase B rewritten. It ran through `arena` with an uncapped runner list;
   it now spawns three runners directly, each with a different starting constraint and its own
   output path. Its Phase A called `why` to recover the rationale behind an existing shape; it now
@@ -63,7 +73,7 @@ is all this plugin has. Beyond that:
   state N and the reason when they go higher. `swarm` also lost `environment: "cloud"`, which has
   no Claude Code equivalent, so its workers run locally.
 - `automate-me` was ported off Cursor's built-in `create-skill`, which has no Claude Code
-  equivalent. Authoring routes to `writing-for-agents` in the `mattpocock-skills` plugin.
+  equivalent. Authoring routes to `writing-for-agents` in the vendored Matt Pocock set.
   `AskQuestion` became `AskUserQuestion` (`allow_multiple` became `multiSelect`, four options
   rather than six), and the worked example changed from `poteto-mode` to this plugin's `caveman`.
 - `reflect` was ported the same way, including its skill-detection paths, and its substantive-edit
@@ -75,7 +85,7 @@ is all this plugin has. Beyond that:
 - `figure-it-out` lost its citation of `principle-never-block-on-the-human` and its instruction to
   read poteto-mode's principles index, which point at things not vendored here.
 - `teach` was renamed `explain-work`. Its job is explaining a body of work in this codebase, which
-  is a different job from the `teach` in `mattpocock-skills`, and two skills cannot share a name.
+  is a different job from the `teach` in the Matt Pocock set, and two skills cannot share a name.
 - `comment-sicko`'s agent name was lowercased to `comment-sicko` so `subagent_type` resolves.
 - `show-me-your-work`'s transcript audit moved to `~/.claude/projects/<project-slug>/`, and its
   mandatory cross-model review became a reviewer with an assigned skeptic's lens.
@@ -92,7 +102,12 @@ is all this plugin has. Beyond that:
   renamed. It now spawns `ak:comment-sicko`.
 - `reflect` routed new skills and description tuning to Cursor's `create-skill`. Both now go to
   `writing-for-agents`.
-- `correct` is the one vendored skill that keeps `disable-model-invocation: true`. It reads the
+- `ketchup-video` keeps `disable-model-invocation: true` because rendering a video is too costly to
+  start unasked. `ketchup` lost its references to `/visualize`, a skill from another plugin, and
+  just asks for a chart.
+- `why`'s investigator prompt takes upstream's shorter posture and keeps the untrusted-input guard.
+- `swarm` lost its last two references to Cursor's cloud workers.
+- `correct` also keeps `disable-model-invocation: true`. It reads the
   history, then commits lint rules, CI checks, type changes, and edits to the agent instruction file,
   one commit per mistake class. That is too much change to start on the model's own judgment, so
   it runs only when the user types `/correct`.
@@ -104,8 +119,8 @@ is all this plugin has. Beyond that:
 
 ## Upstream sync
 
-Last synced against `cursor/plugins` commit `ccb5507` (2026-10-06). Earlier syncs were taken at
-`12d587d` (2026-09-23), and the first import at `63d938c` (2026-08-13). Each sync is a three-way merge per file with the previous sync commit as
+Last synced against `cursor/plugins` commit `ae5650f` (2026-10-31). Earlier syncs were taken at
+`ccb5507` (2026-10-06), `12d587d` (2026-09-23), and the first import at `63d938c` (2026-08-13). Each sync is a three-way merge per file with the previous sync commit as
 the base, so local ports survive and upstream prose changes come across. Upstream changes that only
 touch model slugs, the `pstack-models.mdc` rule, or Cursor's Task tool are dropped in the merge,
 since the ports above already replace them.

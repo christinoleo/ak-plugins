@@ -7,7 +7,7 @@ description: "Use for \"automate me\", \"create/update/refresh my -mode skill\",
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 
-This skill orchestrates three others: an inline mining pass (see step 1), the **writing-for-agents** skill from the `mattpocock-skills` plugin (authoring), and the **unslop** skill (prose discipline). It sequences them. It doesn't replace them.
+This skill orchestrates three others: an inline mining pass (see step 1), the **writing-for-agents** skill (authoring), and the **unslop** skill (prose discipline). It sequences them. It doesn't replace them.
 
 ## Flow
 
@@ -63,7 +63,7 @@ The `caveman` skill in this plugin shows the shape at the small end: one opinion
 
 ### 4. Draft the skill
 
-Use the **writing-for-agents** skill from the `mattpocock-skills` plugin to author the skill. Placement:
+Use the **writing-for-agents** skill to author the skill. Placement:
 
 - Path: preserve an existing mode skill's category. For a new mode, use `.claude/skills/<handle>/<handle>-mode/SKILL.md` when the repo has an established personal category for that handle. Otherwise default to `.claude/skills/<handle>-mode/SKILL.md` in the project (or `~/.claude/skills/<handle>-mode/` if the user prefers a personal skill).
 - Handle: the user's first name or chosen identifier.
@@ -105,4 +105,4 @@ Run a description-optimization loop only if the skill's trigger accuracy turns o
 
 - The `caveman` skill in this plugin: example of the output shape.
 - The **unslop** skill: prose discipline for every line.
-- The **writing-for-agents** skill (`mattpocock-skills` plugin): skill authoring process and writing guidelines.
+- The **writing-for-agents** skill: skill authoring process and writing guidelines.

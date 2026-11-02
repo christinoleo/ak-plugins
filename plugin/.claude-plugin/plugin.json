@@ -1,7 +1,7 @@
 {
   "name": "ak",
-  "description": "Dev workflow toolkit: GitHub Issues-based task pickup, Linus-style code review, plan/execute orchestration, coverage audits, triage, and browser verification.",
-  "version": "1.10.1",
+  "description": "Dev workflow toolkit: GitHub Issues-based task pickup, Linus-style code review, plan/execute orchestration, coverage audits, triage, and browser verification, plus the vendored pstack and Matt Pocock skill sets.",
+  "version": "1.10.2",
   "author": {
     "name": "aknakos"
   },
@@ -16,6 +16,7 @@
   ],
   "skills": [
     "./skills/ak/",
-    "./skills/pstack/"
+    "./skills/pstack/",
+    "./skills/mattpocock/"
   ]
 }
