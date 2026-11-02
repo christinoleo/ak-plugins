@@ -12,7 +12,7 @@
 #   4. claims frontier issues (adds in-progress) and spawns one claude
 #      worker window per issue, up to --max-workers
 #
-# The labels follow the mattpocock-skills triage vocabulary, so tickets filed
+# The labels follow the Matt Pocock skills triage vocabulary, so tickets filed
 # by /to-tickets and /plan-to-issues feed the daemon alike. ready-for-agent
 # means a ticket is specified well enough for an agent, blocked or not.
 # Blocking lives only in GitHub's native issue dependencies. The frontier is

@@ -25,11 +25,11 @@ Then prepare the repo:
 
 ## Intake
 
-Stress-test each requirement with `grilling`, then file the tasks with `/plan-to-issues`, or with `to-spec` and `to-tickets` from `mattpocock-skills`. Both write the same shape: sub-issues of a parent, native GitHub blocking edges, and the `ready-for-agent` label. The daemon starts a worker for each **frontier** issue as soon as a slot is free. An issue is on the frontier when it is open, labelled `ready-for-agent`, has no open blocker, and nobody has claimed it. The daemon computes that every tick, so a blocked ticket starts as soon as its last blocker closes. Reach for `research`, `domain-modeling`, or `/replan` when a requirement is unclear, not as a fixed step.
+Stress-test each requirement with `grilling`, then file the tasks with `/plan-to-issues`, or with `to-spec` and `to-tickets`. Both write the same shape: sub-issues of a parent, native GitHub blocking edges, and the `ready-for-agent` label. The daemon starts a worker for each **frontier** issue as soon as a slot is free. An issue is on the frontier when it is open, labelled `ready-for-agent`, has no open blocker, and nobody has claimed it. The daemon computes that every tick, so a blocked ticket starts as soon as its last blocker closes. Reach for `research`, `domain-modeling`, or `/replan` when a requirement is unclear, not as a fixed step.
 
 ## Labels
 
-The labels are the `mattpocock-skills` triage vocabulary plus two of the daemon's own. Blocking is never a label. It lives in GitHub's native issue dependencies (`gh issue edit <n> --add-blocked-by <m>`).
+The labels are the triage vocabulary of the vendored Matt Pocock skills plus two of the daemon's own. Blocking is never a label. It lives in GitHub's native issue dependencies (`gh issue edit <n> --add-blocked-by <m>`).
 
 | label | meaning |
 |---|---|

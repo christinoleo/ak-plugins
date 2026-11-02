@@ -93,8 +93,8 @@ Rules for the recommendations:
   files" beats "this skill is for migrations."
 - Say what running it changes. A skill that would tell them something they already decided is not
   a recommendation.
-- Rank on fit, not on which plugin owns it. A `mattpocock-skills` skill that fits better than an
-  `ak` one goes first.
+- Rank on fit, not on which plugin or source owns it. A skill from another plugin that fits
+  better than an `ak` one goes first.
 - Never invent a name. Every skill you name must have come out of Step 1's output.
 - Principle skills are reference material, not actions. Group them into one row rather than
   listing six.
@@ -110,7 +110,7 @@ If the gap looks real and recurring, that is worth one line too, pointing at
 
 ## Notes
 
-- `mattpocock-skills` ships `ask-matt`, which routes over that plugin's skills only. This command
+- `ask-matt` routes over the vendored Matt Pocock skills only. This command
   covers every installed plugin, so prefer it when the user does not know which plugin owns what.
-- Read `plugin/skills/pstack/ATTRIBUTION.md` when the user asks where a vendored skill came from or why a
+- Read `plugin/skills/pstack/ATTRIBUTION.md` or `plugin/skills/mattpocock/ATTRIBUTION.md` when the user asks where a vendored skill came from or why a
   related one is missing.

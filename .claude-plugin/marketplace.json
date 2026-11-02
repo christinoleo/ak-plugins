@@ -9,7 +9,7 @@
       "name": "ak",
       "source": "./plugin",
       "description": "Dev workflow commands: ak-help, bcheck, linus, triage, verify, replan, plan-to-issues. Plus the caveman skill and vendored skills from pstack and Matt Pocock, each in its own folder.",
-      "version": "1.10.2"
+      "version": "1.11.0"
     },
     {
       "name": "frontend-design",

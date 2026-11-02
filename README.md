@@ -6,8 +6,7 @@ Personal Claude Code plugin marketplace. Dev workflow commands plus curated pick
 
 | Plugin | Source | What it is |
 |--------|--------|------------|
-| `ak` | this repo (`./plugin`) | Dev workflow commands (this README's commands section) |
-| `mattpocock-skills` | `christinoleo/skills` (fork of `mattpocock/skills`) | Matt Pocock skills bundle, tracked clean against upstream |
+| `ak` | this repo (`./plugin`) | Dev workflow commands, plus skills vendored from pstack and Matt Pocock |
 | `frontend-design` | `anthropics/claude-plugins-official` (git-subdir) | Anthropic frontend-design plugin |
 | `plugin-dev` | `anthropics/claude-code` (git-subdir) | Toolkit for developing Claude Code plugins |
 
@@ -39,7 +38,10 @@ Personal Claude Code plugin marketplace. Dev workflow commands plus curated pick
 
 ### Vendored engineering skills
 
-Forty-five skills and one agent vendored from
+Skills live in one folder per source: `plugin/skills/ak/` for our own, `plugin/skills/pstack/`, and
+`plugin/skills/mattpocock/`. The folders do not change invocation names, which are all `ak:<skill>`.
+
+Forty-nine skills and one agent vendored from
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan). See
 `plugin/skills/pstack/ATTRIBUTION.md` for what was taken, what was left behind and why, and every change
 made when porting them from Cursor to Claude Code.
@@ -56,7 +58,7 @@ made when porting them from Cursor to Claude Code.
 | `/correct` | Find the mistakes agents keep repeating in a repo and make each one impossible, from architecture down to docs. User-invoked only |
 | `benchmark-checklist` | Vet a measured speedup or regression before reporting or acting on it |
 | `/blast-radius` | Find what a change breaks elsewhere, and prove it by running code |
-| `/interrogate` | Four independent reviewers challenge a change, each through a different lens |
+| `/interrogate` | Adversaries try to break a change or design, and only findings proven by a run survive |
 | `/no-comments` | Spawn the `comment-sicko` agent, then act on what it finds |
 | `/figure-it-out` | Design a bespoke, auditable playbook when no narrower one fits |
 | `/show-me-your-work` | Append-only TSV decision log for long or unattended runs |
@@ -68,7 +70,13 @@ made when porting them from Cursor to Claude Code.
 | `/technical-writing` | Write docs, RFCs, readmes, and PR descriptions |
 | `/typescript-best-practices` | TypeScript patterns, with a longer reference file |
 | `/bro` | Restate the last message in plain language, no jargon |
+| `/in-your-own-words` | Play back the user's goal and problem before starting work |
+| `/sharpen` | Make a task deeper, not bigger, then rewrite the prompt |
+| `/ketchup` | Catch up on what changed in the chat, and list every call waiting on you |
+| `/ketchup-video` | The same catch-up as a short subtitled video. User-invoked only |
 | `unslop` | Cut AI tells from any writing |
+
+Twenty-seven more come from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT): grilling, specs and tickets, TDD, code review, domain modelling, and more. See `plugin/skills/mattpocock/ATTRIBUTION.md` for the list and every local change. His `triage` is `triage-issues` here, because `/triage` is already our review-findings command.
 
 ## `ak` agents
 
@@ -91,7 +99,6 @@ API contracts, lint suppressions with a faulty rule, and constraint links surviv
 ```bash
 claude plugin marketplace add christinoleo/ak-plugins
 claude plugin install ak@ak-plugins
-claude plugin install mattpocock-skills@ak-plugins
 claude plugin install frontend-design@ak-plugins
 claude plugin install plugin-dev@ak-plugins
 ```

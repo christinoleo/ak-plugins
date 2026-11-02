@@ -40,7 +40,7 @@ Extract from the plan:
 
 Build a dependency graph, not just a linear chain.
 
-The issues use the same shape as `to-tickets` in `mattpocock-skills`, so a maestro daemon and
+The issues use the same shape as the `to-tickets` skill, so a maestro daemon and
 the Matt Pocock skills read them alike: tasks are native sub-issues of the epic, blocking uses
 GitHub's native issue dependencies, and readiness is the `ready-for-agent` triage label. The
 `--parent` and `--blocked-by` flags need `gh` 2.94 or later. On an older `gh`, use the REST

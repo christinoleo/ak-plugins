@@ -4,10 +4,9 @@ Project-level guidance for Claude Code working in this repo.
 
 ## What this repo is
 
-A personal Claude Code plugin marketplace. The `ak-plugins` marketplace catalogs four plugins:
+A personal Claude Code plugin marketplace. The `ak-plugins` marketplace catalogs three plugins:
 
-- `ak`, our own dev workflow plugin (commands in `plugin/commands/`, skills in `plugin/skills/`)
-- `mattpocock-skills`, fork-pulled from `christinoleo/skills` (upstream `mattpocock/skills`)
+- `ak`, our own dev workflow plugin (commands in `plugin/commands/`, skills in `plugin/skills/`, one folder per source)
 - `frontend-design`, git-subdir from `anthropics/claude-plugins-official`
 - `plugin-dev`, git-subdir from `anthropics/claude-code`
 
@@ -60,23 +59,29 @@ ssh distilo 'bash -lc "cd ~/.claude/plugins/marketplaces/ak-plugins && git pull 
 
 ### Vendored skills carry an attribution file
 
-`plugin/skills/` holds 45 skills vendored from pstack (MIT, Lauren Tan) alongside our own
-`caveman`, plus the `comment-sicko` agent in `plugin/agents/`. `plugin/skills/pstack/ATTRIBUTION.md` records what was taken, what was deliberately left
+`plugin/skills/` has one folder per source, each listed in the `skills` array of `plugin/.claude-plugin/plugin.json`. A new folder that is not listed there does not load:
+
+- `ak/` holds our own `caveman`, `maestro`, and `maestro-worker`.
+- `pstack/` holds 49 skills vendored from pstack (MIT, Lauren Tan), plus the `comment-sicko` agent in `plugin/agents/`.
+- `mattpocock/` holds 27 skills vendored from `mattpocock/skills` (MIT, Matt Pocock).
+
+Every name must be unique across the folders and `plugin/commands/`, since they all become `ak:<name>`. Each vendored folder's `ATTRIBUTION.md` records what was taken, what was deliberately left
 behind, and every local change. Keep it accurate when you add, drop, or edit a vendored skill.
-`plugin/skills/pstack/LICENSE.pstack` must ship with them; MIT requires it.
+`LICENSE.pstack` and `LICENSE.mattpocock` must ship with their skills; MIT requires it.
 
 Upstream ships far more than we vendored. Before pulling anything else across, check the
 exclusion list in `ATTRIBUTION.md` for why it was left out.
 
-`show-me-your-work/scripts/log.sh` is the only executable we vendored. It was reviewed and
-hardened; `ATTRIBUTION.md` records what changed. Any further script coming across from
+`show-me-your-work/scripts/log.sh` is the only script run as vendored. It was reviewed and
+hardened; `pstack/ATTRIBUTION.md` records what changed. Two Matt Pocock skills ship reviewed shell
+templates, recorded in `mattpocock/ATTRIBUTION.md`. Any further script coming across from
 upstream gets the same treatment before it lands.
 
 ### `ak` commands use GitHub Issues, not Beads
 
 The plugin used to depend on the `bd` (Beads) CLI; that was swapped out in v1.1.0 for the `gh issue` CLI. Epic/task structure now uses:
 
-The issue shape matches `to-tickets` in `mattpocock-skills`, so both plugins and the maestro daemon read the same issues:
+The issue shape matches the `to-tickets` skill, so the commands, the skills, and the maestro daemon read the same issues:
 
 - Epic issues labeled `epic`; tasks are native sub-issues of it (`gh issue create --parent <epic>`)
 - Task issues labeled `task` plus a triage label: `ready-for-agent` (an agent may take it, blocked or not) or `ready-for-human` (hands-on, the daemon never claims it)
