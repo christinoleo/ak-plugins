@@ -61,9 +61,9 @@ ssh distilo 'bash -lc "cd ~/.claude/plugins/marketplaces/ak-plugins && git pull 
 ### Vendored skills carry an attribution file
 
 `plugin/skills/` holds 45 skills vendored from pstack (MIT, Lauren Tan) alongside our own
-`caveman`, plus the `comment-sicko` agent in `plugin/agents/`. `plugin/skills/ATTRIBUTION.md` records what was taken, what was deliberately left
+`caveman`, plus the `comment-sicko` agent in `plugin/agents/`. `plugin/skills/pstack/ATTRIBUTION.md` records what was taken, what was deliberately left
 behind, and every local change. Keep it accurate when you add, drop, or edit a vendored skill.
-`plugin/skills/LICENSE.pstack` must ship with them; MIT requires it.
+`plugin/skills/pstack/LICENSE.pstack` must ship with them; MIT requires it.
 
 Upstream ships far more than we vendored. Before pulling anything else across, check the
 exclusion list in `ATTRIBUTION.md` for why it was left out.
@@ -92,7 +92,7 @@ Do not reintroduce `bd` references when editing commands.
 
 ## Caveman scope (when active)
 
-The `caveman` skill lives at `plugin/skills/caveman/SKILL.md`. It is user-invoked only (`disable-model-invocation: true`), so the model cannot switch itself into the register.
+The `caveman` skill lives at `plugin/skills/ak/caveman/SKILL.md`. It is user-invoked only (`disable-model-invocation: true`), so the model cannot switch itself into the register.
 
 It is nevertheless **on by default**: `plugin/hooks/caveman.sh` runs on `SessionStart` and injects the skill body as context. The hook reads `SKILL.md` rather than carrying its own copy of the rules, so edit the skill and the always-on behaviour follows. Three off switches, widening blast radius: saying "stop caveman" drops it for the session; `/caveman-off` writes `off` to `~/.claude/ak-caveman.state` and keeps it off in every future session; `/caveman-on` deletes that file to restore the default.
 

@@ -41,7 +41,7 @@ Personal Claude Code plugin marketplace. Dev workflow commands plus curated pick
 
 Forty-five skills and one agent vendored from
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan). See
-`plugin/skills/ATTRIBUTION.md` for what was taken, what was left behind and why, and every change
+`plugin/skills/pstack/ATTRIBUTION.md` for what was taken, what was left behind and why, and every change
 made when porting them from Cursor to Claude Code.
 
 | Skill | Description |
@@ -78,7 +78,7 @@ API contracts, lint suppressions with a faulty rule, and constraint links surviv
 
 ## `ak` hooks
 
-**caveman.sh.** SessionStart hook that switches the caveman register on at the top of every session. It reads the rules straight out of `plugin/skills/caveman/SKILL.md`, so the skill file stays the single source of truth. Silent when `~/.claude/ak-caveman.state` contains `off` (written by `/caveman-off`). Dependency-free bash.
+**caveman.sh.** SessionStart hook that switches the caveman register on at the top of every session. It reads the rules straight out of `plugin/skills/ak/caveman/SKILL.md`, so the skill file stays the single source of truth. Silent when `~/.claude/ak-caveman.state` contains `off` (written by `/caveman-off`). Dependency-free bash.
 
 **workflow-hints.sh.** PreToolUse hook that injects next-step context:
 - After `EnterPlanMode`: reminds to run `/replan` before exiting plan mode

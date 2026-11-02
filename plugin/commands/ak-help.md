@@ -112,5 +112,5 @@ If the gap looks real and recurring, that is worth one line too, pointing at
 
 - `mattpocock-skills` ships `ask-matt`, which routes over that plugin's skills only. This command
   covers every installed plugin, so prefer it when the user does not know which plugin owns what.
-- Read `plugin/skills/ATTRIBUTION.md` when the user asks where a vendored skill came from or why a
+- Read `plugin/skills/pstack/ATTRIBUTION.md` when the user asks where a vendored skill came from or why a
   related one is missing.

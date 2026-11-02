@@ -1,7 +1,7 @@
 {
   "name": "ak",
   "description": "Dev workflow toolkit: GitHub Issues-based task pickup, Linus-style code review, plan/execute orchestration, coverage audits, triage, and browser verification.",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "author": {
     "name": "aknakos"
   },
@@ -13,5 +13,9 @@
     "github-issues",
     "triage",
     "verification"
+  ],
+  "skills": [
+    "./skills/ak/",
+    "./skills/pstack/"
   ]
 }

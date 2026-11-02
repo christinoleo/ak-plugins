@@ -6,7 +6,7 @@
 # the human to type /caveman.
 #
 # The rules are NOT duplicated here. This script reads them out of
-# skills/caveman/SKILL.md. The skill file stays the single source of truth, so
+# skills/ak/caveman/SKILL.md. The skill file stays the single source of truth, so
 # editing the skill changes the always-on behaviour too.
 #
 # Off switch, in order of blast radius:
@@ -23,7 +23,7 @@
 set -euo pipefail
 
 STATE_FILE="${HOME}/.claude/ak-caveman.state"
-SKILL_FILE="${CLAUDE_PLUGIN_ROOT:-}/skills/caveman/SKILL.md"
+SKILL_FILE="${CLAUDE_PLUGIN_ROOT:-}/skills/ak/caveman/SKILL.md"
 
 # Persistently disabled, so inject nothing.
 if [ -f "$STATE_FILE" ] && [ "$(tr -d '[:space:]' <"$STATE_FILE")" = "off" ]; then
