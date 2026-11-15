@@ -1,5 +1,7 @@
 # ak-plugins
 
+> **Frozen.** The `ak` skills now live in [christinoleo/t3code `workflow/`](https://github.com/christinoleo/t3code/tree/main/workflow), adapted for T3 Code and every provider it runs. This repo takes no more changes and will be archived once that migration reaches parity.
+
 Personal Claude Code plugin marketplace. Dev workflow commands plus curated picks from other marketplaces.
 
 ## Plugins in this marketplace
